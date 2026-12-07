@@ -152,6 +152,7 @@ signature verification is the only thing separating Vercel from anyone who guess
 | `OCGROUPS_CACHE_TTL_MIN` | no | Minutes to cache ocgroups events (default 60) |
 | `ICAL_ENABLED` | no | `false` to disable all iCal sources (Meetup groups + other `.ics` feeds) |
 | `ICAL_CACHE_TTL_MIN` | no | Minutes to cache each iCal feed (default 60) — bounds polling of Meetup etc. |
+| `EVENTS_HELPER_SCHEDULES_ENABLED` | no | `false` to pause every scheduled run (weekly digest, alert DMs, daily source scan); the bot still answers in Slack |
 | `EVENTS_HELPER_ALERTS_ENABLED` | no | `false` to disable daily per-user alert DMs (CfPs + events) |
 | `EVENTS_HELPER_EVENT_ALERTS_ENABLED` | no | `false` to disable just per-user *event* alerts (keeps CfP alerts) |
 | `EVENTS_HELPER_ALERT_WINDOW_DAYS` | no | Horizon for "new" matching CfPs/events (default 90) |

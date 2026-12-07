@@ -63,6 +63,7 @@ agent/
     deploy-notify.ts       # announce a production deploy: Slack notice + Bronto deployment event
     interests.ts           # global/personal/effective resolution
     roles.ts               # caller identity + admin / super-admin (operator) roles
+    schedules.ts           # SCHEDULES_ENABLED: one kill switch checked by all three schedules
     log.ts                 # structured, trace-correlated logging (traceId/spanId from active span)
 ```
 
@@ -360,6 +361,7 @@ audience.
 | `SLACK_DIGEST_CHANNEL_ID` | Target channel for the weekly digest (unset = digest no-ops) |
 | `EVENTS_HELPER_ADMIN_IDS` | Comma-separated principal ids allowed to set global settings |
 | `EVENTS_HELPER_SUPER_ADMIN_IDS` | Comma-separated principal ids for operator(s); superset of admin |
+| `EVENTS_HELPER_SCHEDULES_ENABLED` | `false` to pause every scheduled run (digest, alert DMs, source scan); the bot still answers in Slack |
 | `EVENTS_HELPER_ALERTS_ENABLED` | `false` to disable the daily per-user alert DMs (CfPs + events) |
 | `EVENTS_HELPER_EVENT_ALERTS_ENABLED` | `false` to disable just the per-user *event* alerts (keeps CfP alerts) |
 | `EVENTS_HELPER_ALERT_WINDOW_DAYS` | Horizon for "new" matching CfPs/events (default 90) |
