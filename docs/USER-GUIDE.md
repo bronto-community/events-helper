@@ -84,6 +84,9 @@ link to sign in to Atlassian with your own account. Afterwards you can:
 
 ## The weekly digest
 
+> The scheduled posts (weekly digest, daily alert DMs, daily source scan) can be paused by the
+> operator. While they are paused, you can still ask the bot for CfPs and events at any time.
+
 Once a week the bot posts a digest of upcoming CfPs that match the **global** interests to a
 designated Slack channel — a shared team heads-up. If nothing matches, it stays quiet. (Admins
 configure which channel; see the README.)

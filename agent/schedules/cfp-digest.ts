@@ -1,6 +1,7 @@
 import { defineSchedule } from "eve/schedules";
 
 import slack from "../channels/slack.js";
+import { SCHEDULES_ENABLED } from "../lib/schedules.js";
 
 // Weekly CfP digest into Slack. Fires Mondays at 08:00 UTC (Vercel evaluates
 // cron in UTC). Set SLACK_DIGEST_CHANNEL_ID to the target channel; if it's
@@ -10,7 +11,7 @@ const CHANNEL_ID = process.env.SLACK_DIGEST_CHANNEL_ID;
 export default defineSchedule({
   cron: "0 8 * * 1",
   async run({ receive, waitUntil, appAuth }) {
-    if (!CHANNEL_ID) return;
+    if (!SCHEDULES_ENABLED || !CHANNEL_ID) return;
     waitUntil(
       receive(slack, {
         message:

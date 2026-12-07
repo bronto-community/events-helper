@@ -11,6 +11,7 @@ import {
   recordEventAlerted,
 } from "../lib/alerts.js";
 import { cfpAlertBlocks, eventAlertBlocks } from "../lib/cards.js";
+import { SCHEDULES_ENABLED } from "../lib/schedules.js";
 import { postBlocks, postToChannel } from "../lib/slack-notify.js";
 import { errorAttributes, log } from "../lib/log.js";
 import type { Cfp, EventItem } from "../lib/types.js";
@@ -31,7 +32,7 @@ function slackUserId(principalId: string): string | null {
 export default defineSchedule({
   cron: "30 6 * * *",
   async run({ waitUntil }) {
-    if (!ALERTS_ENABLED) return;
+    if (!SCHEDULES_ENABLED || !ALERTS_ENABLED) return;
     waitUntil(
       (async () => {
         const now = Date.now();

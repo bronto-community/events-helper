@@ -586,3 +586,9 @@ attrs; AI-SDK `gen_ai.*` spans), so no trace changes were needed. Verified logs 
     wanted. So there is now a `date_label` tool: hand it any date, get the label back. The weekday is
     still computed in code every single time, which was always the point — the tool just extends the
     reach of that guarantee to dates the feeds never saw.
+40. "Can you stop the events helper?" -> asked to stop only the scheduled posts, keeping the bot
+    answering in Slack. Only one of the three schedules had its own switch: the alert DMs had
+    `EVENTS_HELPER_ALERTS_ENABLED`, the digest could only be stopped by deleting its channel id, and
+    the daily source scan shared its gate with the deploy notices, so turning it off would have
+    silenced those too. One switch, `EVENTS_HELPER_SCHEDULES_ENABLED=false`, now pauses all three and
+    nothing else. Turning it back on is a single env change and a redeploy.

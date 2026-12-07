@@ -1,6 +1,7 @@
 import { defineSchedule } from "eve/schedules";
 
 import { runSourceScan } from "../lib/scan.js";
+import { SCHEDULES_ENABLED } from "../lib/schedules.js";
 import { postToChannel } from "../lib/slack-notify.js";
 
 // Daily source rescan (07:00 UTC). Scans every source, then posts a summary
@@ -11,7 +12,7 @@ const CHANNEL = process.env.EVENTS_HELPER_DEPLOY_NOTIFY_CHANNEL;
 export default defineSchedule({
   cron: "0 7 * * *",
   async run({ waitUntil }) {
-    if (!CHANNEL) return;
+    if (!SCHEDULES_ENABLED || !CHANNEL) return;
     waitUntil(
       (async () => {
         const result = await runSourceScan(Date.now());
